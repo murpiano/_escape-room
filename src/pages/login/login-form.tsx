@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { PrivacyPolicy } from '../../components/main/private-policy/privacy-policy';
 import {
@@ -26,17 +27,18 @@ function LoginForm(): JSX.Element {
     register,
     watch,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<LoginInputsType>();
 
-  const onSubmit = () => {
-    store.dispatch(
-      loginAction({
-        login: watch().email,
-        password: watch().password,
-      })
-    );
-    navigate(AppRoute.Home);
+  const [submitError, setSubmitError] = useState('');
+  const onSubmit = async () => {
+    setSubmitError('');
+    try {
+      await store.dispatch(loginAction({ login: watch().email, password: watch().password })).unwrap();
+      navigate(AppRoute.Home);
+    } catch {
+      setSubmitError('Не удалось войти. Попробуйте снова.');
+    }
   };
 
   return (
@@ -62,7 +64,9 @@ function LoginForm(): JSX.Element {
           ))}
         </div>
 
+        {submitError && <p role="alert">{submitError}</p>}
         <FormButton
+          disabled={isSubmitting}
           bemBlock={'btn--general login-form__submit'}
           name={ActionButton.Login}
         />

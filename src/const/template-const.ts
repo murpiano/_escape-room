@@ -23,7 +23,7 @@ const UserDataForBooking = {
     id: 'name',
     name: 'name',
     placeholder: 'Имя',
-    pattern: '^[a-zA-Z0-9]{1,15}$',
+    pattern: '^[a-zA-Zа-яА-ЯёЁ0-9]{1,15}$',
     error: 'Имя может содержать только буквы и цифры, не более 15 символов',
   },
   Tel: {
@@ -115,7 +115,7 @@ enum ActionButton {
 }
 
 enum FilterName {
-  Topic = 'Темматика',
+  Topic = 'Тематика',
   Complexity = 'Сложность',
 }
 

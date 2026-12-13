@@ -8,7 +8,7 @@ import { BookButton } from './book-button';
 import { useAppDispatch, useAppSelector } from '../../hooks/store';
 import { ShowLoading } from '../../components/main/show-loading';
 import { questSelectors } from '../../store/slices/quest-slice/quest-slice';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { questAction } from '../../store/api-actions/quest-actions';
 import { useChangeTitle } from '../../hooks/title';
 import { TitlePageName } from '../../const/app-const';
@@ -19,14 +19,19 @@ function Quest(): JSX.Element {
   const quest = useAppSelector(questSelectors.quest);
   const currentId = quest?.id ?? '';
   const dispatch = useAppDispatch();
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (currentId !== id) {
-      dispatch(questAction(id)).unwrap();
+      setFailed(false);
+      dispatch(questAction(id)).unwrap().catch(() => setFailed(true));
     }
   }, [id, dispatch, currentId]);
 
-  if (!quest) {
+  if (failed) {
+    return <><Header /><main className="container"><p role="alert">Квест не найден или недоступен.</p></main></>;
+  }
+  if (!quest || currentId !== id) {
     return <ShowLoading />;
   } else {
     const { title, type, level, description, peopleMinMax } = quest;
@@ -57,7 +62,7 @@ function Quest(): JSX.Element {
                     <svg width={14} height={14} aria-hidden="true">
                       <use xlinkHref="#icon-level" />
                     </svg>
-                    {level}
+                    {{ easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' }[level] || level}
                   </li>
                 </ul>
                 <p className="quest-page__description">{description}</p>

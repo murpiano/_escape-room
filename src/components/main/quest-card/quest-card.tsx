@@ -25,15 +25,18 @@ function QuestCard({
       const { date, time, location } = reservation;
       return (
         <span className="quest-card__info">
-          {date}, {correctTime(time)}. {location?.address}
+          {date === 'today' ? 'сегодня' : 'завтра'}, {correctTime(time)}. {location?.address}
         </span>
       );
     }
   };
 
   const onCancelClick = () => {
-    const questId = id;
-    store.dispatch(deleteReservationAction(questId)).unwrap();
+    const questId = reservation?.id;
+    if (!questId) {
+      return;
+    }
+    store.dispatch(deleteReservationAction(questId));
   };
 
   const showPeopleCount = () =>
@@ -54,7 +57,7 @@ function QuestCard({
             srcSet={previewImg}
             width={344}
             height={232}
-            alt="Мужчина в клетке в подземелье."
+            alt={title}
           />
         </picture>
       </div>
@@ -80,7 +83,7 @@ function QuestCard({
             <svg width={14} height={14} aria-hidden="true">
               <use xlinkHref="#icon-level" />
             </svg>
-            {level}
+            {{ easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' }[level] || level}
           </li>
         </ul>
         {reservation && <CancelButton onClick={onCancelClick} />}

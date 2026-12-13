@@ -7,7 +7,7 @@ function BackgroundVector(): JSX.Element {
       >
         <defs>
           <clipPath id="clip0_6337_1093">
-            <rect width="{14}" height="{14}" fill="white" />
+            <rect width={14} height={14} fill="white" />
           </clipPath>
         </defs>
         <symbol id="icon-adventure" viewBox="0 0 36 30">
@@ -144,8 +144,8 @@ function BackgroundVector(): JSX.Element {
         <symbol id="icon-skype-default" viewBox="0 0 28 28">
           <g fill="none">
             <circle
-              cx="{14}"
-              cy="{14}"
+              cx={14}
+              cy={14}
               r="13.5"
               fill="#c6c4c2"
               stroke="#000000"
@@ -158,7 +158,7 @@ function BackgroundVector(): JSX.Element {
         </symbol>
         <symbol id="icon-skype-interactive" viewBox="0 0 28 28">
           <g fill="none">
-            <circle cx="{14}" cy="{14}" r="{14}" fill="#ffffff" />
+            <circle cx={14} cy={14} r={14} fill="#ffffff" />
             <path
               d="M18.4052 23.4893C17.5633 23.4893 16.7317 23.284 16.0013 22.8946L15.8884 22.8345L15.763 22.8572C15.2211 22.9562 14.663 23.0068 14.1057 23.0068C9.12414 23.0068 5.07101 19.0123 5.07101 14.1019C5.07101 13.5021 5.13261 12.9 5.25361 12.3133L5.28294 12.174L5.20961 12.0515C4.75201 11.2859 4.51074 10.4103 4.51074 9.5186C4.51074 6.75687 6.79214 4.51067 9.59714 4.51067C10.5585 4.51067 11.4943 4.77687 12.3031 5.27993L12.4205 5.35327L12.5583 5.33053C13.0687 5.244 13.5894 5.2 14.1057 5.2C19.0879 5.2 23.1411 9.19373 23.1411 14.1034C23.1411 14.7509 23.0707 15.3941 22.9313 16.0137L22.9027 16.1421L22.9621 16.2594C23.3127 16.9495 23.4901 17.6975 23.4901 18.4814C23.4894 21.2424 21.2087 23.4893 18.4052 23.4893Z"
               fill="#7accff"
@@ -201,7 +201,7 @@ function BackgroundVector(): JSX.Element {
         </symbol>
         <symbol id="icon-vk-interactive" viewBox="0 0 28 28">
           <g fill="none">
-            <circle cx="{14}" cy="{14}" r="{14}" fill="#4f779f" />
+            <circle cx={14} cy={14} r={14} fill="#4f779f" />
             <path
               fillRule="evenodd"
               clipRule="evenodd"

@@ -36,7 +36,7 @@ function BookingContent({ quest, booking}: SelectedAddressProps): JSX.Element {
           onClick={handlePlaceSelect}
         />
       </div>
-      <BookingForm location={activePlace} />
+      <BookingForm key={activePlace.id} location={activePlace} />
     </>
   );
 }

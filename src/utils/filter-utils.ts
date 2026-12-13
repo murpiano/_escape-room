@@ -9,7 +9,9 @@ const filterTopic = (quests: QuestPreview[], filter: FilterByTopicType) => {
   if (filter === FILTER_BY_TOPIC[0]) {
     return quests;
   } else {
-    return quests.filter((quest) => quest.type === filter);
+    const aliases: Record<string, string> = { adventure: 'adventures', sciFi: 'sci-fi' };
+    const topic = aliases[filter] || filter;
+    return quests.filter((quest) => quest.type === topic);
   }
 };
 

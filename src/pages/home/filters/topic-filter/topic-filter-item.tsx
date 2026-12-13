@@ -18,7 +18,7 @@ function TopicFilterItem({
 
   return (
     <li key={filter} className="filter__item">
-      <input type="radio" name="type" id={filter} checked={isActive} onClick={()=>onClick(filter)}/>
+      <input type="radio" name="type" id={filter} checked={isActive} onChange={()=>onClick(filter)}/>
 
       <label className="filter__label" htmlFor={filter}>
         <svg

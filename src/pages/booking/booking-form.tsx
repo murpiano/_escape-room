@@ -42,7 +42,7 @@ function BookingForm({ location }: BookingFormProps): JSX.Element {
     register,
     watch,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<BookingInputsType>();
 
   const [isChildrenChecked, setIsChildrenChecked] = useState(true);
@@ -50,7 +50,9 @@ function BookingForm({ location }: BookingFormProps): JSX.Element {
     setIsChildrenChecked(!isChildrenChecked);
   };
 
-  const onSubmit = () => {
+  const [submitError, setSubmitError] = useState('');
+  const onSubmit = async () => {
+    setSubmitError('');
     const inCorrectTime = watch('time').slice(watch('time').length - 6);
     const parsedTime = inCorrectTime.split(/(\d+)/);
     const correctTime = `${parsedTime[1]}:${parsedTime[3]}`;
@@ -64,14 +66,18 @@ function BookingForm({ location }: BookingFormProps): JSX.Element {
       date: correctDate,
       time: correctTime,
       contactPerson: watch('name'),
-      phone: 'tel',
+      phone: watch('tel'),
       withChildren: isChildrenChecked,
       peopleCount: Number(watch('person')),
       placeId: location.id,
     };
 
-    navigate(AppRoute.MyQuests);
-    store.dispatch(bookingAction({ questId, bookingInfo })).unwrap();
+    try {
+      await store.dispatch(bookingAction({ questId, bookingInfo })).unwrap();
+      navigate(AppRoute.MyQuests);
+    } catch {
+      setSubmitError('Не удалось сохранить бронирование. Проверьте доступность хранилища и попробуйте снова.');
+    }
   };
 
   return (
@@ -111,7 +117,9 @@ function BookingForm({ location }: BookingFormProps): JSX.Element {
           <span className="custom-checkbox__label">{Checkbox.Children}</span>
         </label>
       </fieldset>
+      {submitError && <p role="alert">{submitError}</p>}
       <FormButton
+        disabled={isSubmitting}
         bemBlock={'btn--cta booking-form__submit'}
         name={ActionButton.Booking}
       />
