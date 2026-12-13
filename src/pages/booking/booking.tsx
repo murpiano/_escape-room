@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks/store';
 import { bookingInfoAction } from '../../store/api-actions/booking-actions';
 import { useParams } from 'react-router-dom';
@@ -21,19 +21,21 @@ function Booking(): JSX.Element {
   useChangeTitle(TitlePageName.Booking);
   const { id = '' } = useParams();
   const quest = useAppSelector(questSelectors.quest);
-  const currentId = quest?.id ?? '';
+  const [failed, setFailed] = useState(false);
   const booking = useAppSelector(bookingSelectors.bookingInfo);
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (currentId !== id) {
-      dispatch(setActiveQuestId(id));
-      Promise.all([
-        dispatch(questAction(id)).unwrap(),
-        dispatch(bookingInfoAction(id)).unwrap(),
-      ]);
-    }
-  }, [id, dispatch, currentId]);
+    setFailed(false);
+    dispatch(setActiveQuestId(id));
+    Promise.all([
+      dispatch(questAction(id)).unwrap(),
+      dispatch(bookingInfoAction(id)).unwrap(),
+    ]).catch(() => setFailed(true));
+  }, [id, dispatch]);
+  if (failed) {
+    return <><Header /><main className="container"><p role="alert">Не удалось загрузить бронирование. Вернитесь к списку квестов и попробуйте снова.</p></main></>;
+  }
   if (quest === null || booking.length === 0) {
     return <ShowLoading />;
   } else {

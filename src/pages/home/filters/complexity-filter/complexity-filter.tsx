@@ -32,7 +32,7 @@ function ComplexityFilter(): JSX.Element {
               name="level"
               id={filter}
               checked={isActive(filter)}
-              onClick={() => onClick(filter)}
+              onChange={() => onClick(filter)}
             />
             <label className="filter__label" htmlFor={filter}>
               <span className="filter__label-text">

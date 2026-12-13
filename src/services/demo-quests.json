@@ -1,0 +1,137 @@
+[
+  {
+    "id": "1",
+    "title": "Склеп",
+    "previewImg": "img/content/crypt/crypt-size-s.jpg",
+    "previewImgWebp": "img/content/crypt/crypt-size-s.jpg",
+    "level": "easy",
+    "type": "horror",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/crypt/crypt-size-s.jpg",
+    "coverImgWebp": "img/content/crypt/crypt-size-s.jpg"
+  },
+  {
+    "id": "2",
+    "title": "Маньяк",
+    "previewImg": "img/content/maniac/maniac-size-s.jpg",
+    "previewImgWebp": "img/content/maniac/maniac-size-s.jpg",
+    "level": "medium",
+    "type": "horror",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/maniac/maniac-size-s.jpg",
+    "coverImgWebp": "img/content/maniac/maniac-size-s.jpg"
+  },
+  {
+    "id": "3",
+    "title": "Призраки",
+    "previewImg": "img/content/ghosts/ghosts-size-s.jpg",
+    "previewImgWebp": "img/content/ghosts/ghosts-size-s.jpg",
+    "level": "hard",
+    "type": "mystic",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/ghosts/ghosts-size-s.jpg",
+    "coverImgWebp": "img/content/ghosts/ghosts-size-s.jpg"
+  },
+  {
+    "id": "4",
+    "title": "Эксперимент",
+    "previewImg": "img/content/experiment/experiment-size-s.jpg",
+    "previewImgWebp": "img/content/experiment/experiment-size-s.jpg",
+    "level": "easy",
+    "type": "sci-fi",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/experiment/experiment-size-s.jpg",
+    "coverImgWebp": "img/content/experiment/experiment-size-s.jpg"
+  },
+  {
+    "id": "5",
+    "title": "Миссия на Марс",
+    "previewImg": "img/content/mars/mars-size-s.jpg",
+    "previewImgWebp": "img/content/mars/mars-size-s.jpg",
+    "level": "medium",
+    "type": "sci-fi",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/mars/mars-size-s.jpg",
+    "coverImgWebp": "img/content/mars/mars-size-s.jpg"
+  },
+  {
+    "id": "6",
+    "title": "Тайна дворца",
+    "previewImg": "img/content/palace/palace-size-s.jpg",
+    "previewImgWebp": "img/content/palace/palace-size-s.jpg",
+    "level": "hard",
+    "type": "detective",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/palace/palace-size-s.jpg",
+    "coverImgWebp": "img/content/palace/palace-size-s.jpg"
+  },
+  {
+    "id": "7",
+    "title": "Ритуал",
+    "previewImg": "img/content/ritual/ritual-size-s.jpg",
+    "previewImgWebp": "img/content/ritual/ritual-size-s.jpg",
+    "level": "easy",
+    "type": "mystic",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/ritual/ritual-size-s.jpg",
+    "coverImgWebp": "img/content/ritual/ritual-size-s.jpg"
+  },
+  {
+    "id": "8",
+    "title": "Последний рубеж",
+    "previewImg": "img/content/frontier/frontier-size-s.jpg",
+    "previewImgWebp": "img/content/frontier/frontier-size-s.jpg",
+    "level": "medium",
+    "type": "adventures",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/frontier/frontier-size-s.jpg",
+    "coverImgWebp": "img/content/frontier/frontier-size-s.jpg"
+  },
+  {
+    "id": "9",
+    "title": "Лесная хижина",
+    "previewImg": "img/content/hut/hut-size-s.jpg",
+    "previewImgWebp": "img/content/hut/hut-size-s.jpg",
+    "level": "hard",
+    "type": "adventures",
+    "peopleMinMax": [
+      2,
+      6
+    ],
+    "description": "Учебный пример квеста: исследуйте подсказки и найдите выход вместе с командой. Бронирование в демонстрации сохраняется только в вашем браузере.",
+    "coverImg": "img/content/hut/hut-size-s.jpg",
+    "coverImgWebp": "img/content/hut/hut-size-s.jpg"
+  }
+]

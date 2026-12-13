@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createHashRouter, RouterProvider } from 'react-router-dom';
 import { Error } from '../../components/main/error/error';
 import { Home } from '../../pages/home/home';
 import { PrivateRoute, PublicRoute } from './private-route';
@@ -10,7 +10,7 @@ import { Contacts } from '../../pages/contacts/contacts';
 import { AppRoute } from '../../const/app-const';
 
 function Router() {
-  const router = createBrowserRouter([
+  const router = createHashRouter([
     {
       errorElement: <Error />,
 

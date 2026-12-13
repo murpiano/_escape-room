@@ -14,8 +14,9 @@ const reservationsAction = appCreateAsyncThunk<ReservationType[], undefined>(
 
 const deleteReservationAction = appCreateAsyncThunk<void, string>(
   'data/deleteReservation',
-  async (questId, { extra: api }) => {
+  async (questId, { extra: api, dispatch }) => {
     await api.delete(`${APIRoute.Reservation}/${questId}`);
+    await dispatch(reservationsAction());
   }
 );
 

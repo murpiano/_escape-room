@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BackgroundDecoration } from '../../components/main/background-decoration/background-decoration';
 import { QuestCard } from '../../components/main/quest-card/quest-card';
 import { TitleName } from '../../const/template-const';
@@ -6,10 +7,11 @@ import { reservationsAction } from '../../store/api-actions/reservation-actions'
 import { bookingSelectors } from '../../store/slices/booking-slice/booking-slice';
 import { dispatch } from '../../store/store';
 
-dispatch(reservationsAction());
-
 
 function MainMyQuests(): JSX.Element {
+  useEffect(() => {
+    dispatch(reservationsAction());
+  }, []);
   const reservations = useAppSelector(bookingSelectors.reservation);
 
   return (

@@ -70,8 +70,8 @@ const MapSetting = {
   MapCopyright:
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   Markers: {
-    DefaultMarker: '/img/svg/pin-default.svg',
-    ActiveMarker: '/img/svg/pin-active.svg',
+    DefaultMarker: 'img/svg/pin-default.svg',
+    ActiveMarker: 'img/svg/pin-active.svg',
   },
   Zoom: 15.4,
 } as const;

@@ -1,3 +1,5 @@
+import { isDemo } from './demo-storage';
+import { adapter } from './demo-api';
 import axios, { AxiosInstance } from 'axios';
 import { getToken } from './token';
 
@@ -6,6 +8,7 @@ const TIMEOUT = 5000;
 
 const createAPI = (): AxiosInstance => {
   const api = axios.create({
+    ...(isDemo ? { adapter } : {}),
     baseURL: BASE_URL,
     timeout: TIMEOUT,
   });

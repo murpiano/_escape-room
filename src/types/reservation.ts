@@ -1,6 +1,6 @@
 import { Quest } from './quest';
 
-type DateType = 'сегодня' | 'завтра';
+type DateType = 'today' | 'tomorrow';
 
 type LocationType = {
   address: string;
@@ -9,7 +9,7 @@ type LocationType = {
 
 type ReservationPreview = Pick<
   ReservationType,
-  'date' | 'time' | 'location' | 'peopleCount'
+  'id' | 'date' | 'time' | 'location' | 'peopleCount'
 >;
 
 interface ReservationType {
