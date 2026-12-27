@@ -1,49 +1,51 @@
 # Escape Room
 
-<img src="docs/screenshot.jpg" width="100%" alt="Escape Room learning project in the browser">
+Русский&emsp;[English](README.en.md)
+
+<img src="docs/screenshot.jpg" width="100%" alt="Escape Room – учебный проект в браузере">
 
 ---
 
-Escape Room is an HTML Academy training project for the browser: browse quests, choose a time and location, and manage sample reservations. Kept in my portfolio as an example of my early web development work.
+Escape Room – учебный проект HTML Academy для браузера: каталог квестов, выбор места и времени, управление пробными бронированиями. Сохранён в портфолио как пример моих первых работ в веб-разработке.
 
 [![CI](https://github.com/murpiano/_escape-room/actions/workflows/check.yml/badge.svg)](https://github.com/murpiano/_escape-room/actions/workflows/check.yml)
 
-[Demo](https://murpiano.github.io/_escape-room/)
+[Демонстрация](https://murpiano.github.io/_escape-room/)
 
-[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
+[Возможности](#возможности)&emsp;[Как это работает](#как-это-работает)&emsp;[Установка](#установка)&emsp;[Проверка](#проверка)&emsp;[Ограничения](#ограничения)
 
-## What you can do
+## Возможности
 
-- Filter quests by theme and difficulty.
-- Open quest details and see the location on a map.
-- Sign in to the demonstration, choose a time slot, and save a sample booking.
-- View and cancel your bookings; saved reservations survive a page reload.
+- Фильтры квестов по тематике и сложности.
+- Подробности квеста и расположение на карте.
+- Вход в демонстрацию, выбор времени и пробное бронирование.
+- Просмотр и отмена бронирований; записи сохраняются после перезагрузки страницы.
 
-## How it works
+## Как это работает
 
-### Learning background
+### Учебный контекст
 
-This is my 2024 grading assignment for the [React developer profession](https://htmlacademy.ru/profession/react) at HTML Academy. I built it from September 9 to 16 from the supplied markup and specification, without a pull-request review. [Arthur Litovko](https://htmlacademy.ru/profile/id6927) was my mentor on the training track. HTML Academy supplied the layout and assets; I implemented the application.
+Грейдирование 2024 года по профессии [«React-разработчик»](https://htmlacademy.ru/profession/react) в HTML Academy. Выполнено с 9 по 16 сентября по предоставленным разметке и техническому заданию, без ревью pull request. Моим наставником во время обучения был [Артур Литовко](https://htmlacademy.ru/profile/id6927). Академия предоставила вёрстку и изображения; я реализовал приложение.
 
-This portfolio copy retains the original assignment in `markup/` and its `VALIDATION.md` note, with maintenance fixes and an independent demo. The demo builds from this repository's current `main` branch.
+В этой копии сохранены исходное задание в `markup/` и файл `VALIDATION.md`, добавлены исправления и независимая демонстрация. Она собирается из текущей ветки `main` этого репозитория.
 
-### Quests and reservations
+### Квесты и бронирования
 
-React and TypeScript render the pages. Redux Toolkit manages quests, booking locations, and user state. React Hook Form validates contact details and participant counts; Leaflet displays OpenStreetMap tiles. The local API adapter provides sample quests and available slots, rejects duplicate bookings, and saves reservations in browser storage.
+Страницы реализованы на React и TypeScript. Redux Toolkit управляет квестами, местами бронирования и состоянием пользователя. React Hook Form проверяет контакты и количество участников; Leaflet отображает карту OpenStreetMap. Локальный адаптер API выдаёт примеры квестов и свободного времени, отклоняет повторные бронирования и сохраняет записи в браузере.
 
-The demonstration works without the training API. Its notice identifies the sample data. Add `?source=api` before the URL's `#` to use the original academy API instead; its availability is outside this project's control. Hash routes keep internal pages working when refreshed on GitHub Pages.
+Демонстрация работает без учебного API; уведомление на странице обозначает примерные данные. Добавьте `?source=api` перед `#` в URL, чтобы использовать исходный API академии: его доступность не зависит от этого проекта. Маршруты с хешем позволяют обновлять внутренние страницы на GitHub Pages.
 
-## Install
+## Установка
 
-### For users
+### Для пользователей
 
-[Demo](https://murpiano.github.io/_escape-room/)
+[Демонстрация](https://murpiano.github.io/_escape-room/)
 
-Choose a quest, sign in with the prefilled `guest@example.com` and `demo123`, then choose a time slot and participant count. The interface is in Russian. Use fictional contact details; the demo does not reserve a real room.
+Выберите квест, войдите с предзаполненными `guest@example.com` и `demo123`, затем укажите время и количество участников. Интерфейс на русском языке. Используйте вымышленные контакты: демонстрация не бронирует настоящий квест.
 
-### For developers
+### Для разработчиков
 
-Use Node.js 22 and npm. The existing React 18 and Vite toolchain is retained.
+Используйте Node.js 22 и npm. Сохранены исходные React 18 и инструменты сборки Vite.
 
 ```bash
 git clone https://github.com/murpiano/_escape-room.git
@@ -52,16 +54,16 @@ npm ci
 npm start
 ```
 
-Open `http://localhost:5173/_escape-room/`. To build and preview:
+Откройте `http://localhost:5173/_escape-room/`. Сборка и предварительный просмотр:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production output is `dist/`.
+Результат сборки находится в `dist/`.
 
-## Testing
+## Проверка
 
 ```bash
 npm run lint
@@ -69,16 +71,16 @@ npm test -- --run --threads false
 npm run build
 ```
 
-GitHub Actions runs lint, tests, and build for pull requests and publishes successful builds from `main` to GitHub Pages. After a successful publication it removes obsolete deployment records, keeping only the current demo.
+GitHub Actions выполняет линтер, тесты и сборку для pull request и публикует успешные сборки `main` на GitHub Pages. После успешной публикации устаревшие записи развёртываний удаляются; остаётся только текущая демонстрация.
 
-Automated tests cover booking data, duplicate prevention, cancellation, invalid stored JSON, and missing quests. Browser checks cover login, filtering, booking, persistence after reload, and cancellation.
+Автоматизированные тесты проверяют данные бронирования, защиту от повторов, отмену, повреждённый JSON в хранилище и отсутствующие квесты. В браузере проверялись вход, фильтры, бронирование, сохранение после перезагрузки и отмена.
 
-## Rough edges
+## Ограничения
 
-- Quests, addresses, and available slots are demonstration data. No booking reaches an operator, and no payment is taken.
-- Map tiles require an internet connection. The original layout and visual assets are retained.
-- Saved demo data belongs to this browser and is lost when its site storage is cleared. Storage must be enabled to save changes.
-- The original toolchain contains legacy dependencies. This is a learning project, not a production service.
+- Квесты, адреса и доступное время – демонстрационные данные. Бронирования не отправляются организатору, оплата не проводится.
+- Для карты нужен интернет. Исходная вёрстка и изображения сохранены.
+- Данные демонстрации хранятся в текущем браузере и удаляются при очистке данных сайта. Для сохранения хранилище должно быть разрешено.
+- Исходные инструменты содержат устаревшие зависимости. Это учебный проект.
 
 ---
 
